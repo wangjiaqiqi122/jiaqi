@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+7-和平</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: url('http://jane.xingyige.cn/img_out.php?file=file%2FJaneSource-2136668597_0cef7009306ee00a102b1cb575e6edbe_20251205013637.jane') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            font-family: "微软雅黑", sans-serif;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+            z-index: 0;
+        }
+        @keyframes snowfall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 30px 20px;
+            max-width: 500px;
+            width: 100%;
+            color: #333;
+            position: relative;
+            z-index: 1;
+            animation: cardBounce 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        @keyframes cardBounce {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            80% { transform: scale(0.98); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: url('http://jane.xingyige.cn/img_out.php?file=file%2FJaneSource-2136668597_bbb47dcb517061750876d4ab45ad2280_20251205012844.jane') no-repeat center center;
+            background-size: cover;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .nickname {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        .status-box {
+            margin: 20px 0;
+            line-height: 1.8;
+            font-size: 15px; /* 保留原字体大小，不修改 */
+        }
+        .status-box p {
+            margin-bottom: 8px;
+        }
+        /* 新增类：仅让圈出的两行文字居中，不修改字体 */
+        .status-center {
+            text-align: center;
+        }
+        .status-safe {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        /* 保留原「当前防阻塞状态」样式，仅居中+放大，不改动其他 */
+        .status-block {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        .text-desc {
+            color: #c2185b;
+            font-size: 15px;
+            margin: 25px 0;
+        }
+        .ip-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 12px;
+            color: #333;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        .ip-card p {
+            margin-bottom: 5px;
+        }
+        .real-time {
+            font-size: 12px;
+            color: #333;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="snowContainer"></div>
+
+    <div class="container">
+        <div class="avatar-box"></div>
+        <div class="nickname">+7-和平</div>
+        <div class="status-box">
+            <!-- 给圈出的两行添加居中类，不修改字体 -->
+            <p class="status-center">📍 +7加速器当前防封状态状态：<span class="status-safe">安全</span></p>
+            <p class="status-center">+7加速器战无不胜，抗攻击</p>
+            <!-- 保留原「当前防阻塞状态」样式 -->
+            <p class="status-block">当前防阻塞状态：<span class="status-safe">已开启</span></p>
+        </div>
+        <div class="text-desc">人都是不会愧疚的 遇见更好的谁还记得你</div>
+        <div class="ip-card">
+            <p>您来自:中国-福建-泉州</p>
+            <p>IP:223.104.93.239</p>
+            <p>Android 16</p>
+            <p class="real-time" id="realTime"></p>
+        </div>
+    </div>
+
+    <script>
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snowContainer');
+            const snowCount = 180;
+            snowContainer.style.position = 'absolute';
+            snowContainer.style.top = '0';
+            snowContainer.style.left = '0';
+            snowContainer.style.width = '100%';
+            snowContainer.style.height = '100%';
+
+            for (let i = 0; i < snowCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+
+                const size = Math.random() * 6 + 2;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 4 + 3;
+                const delay = Math.random() * 2;
+
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${left}%`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        function updateRealTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const zodiac = ["鼠", "牛", "虎", "兔", "龙", "蛇", "马", "羊", "猴", "鸡", "狗", "猪"];
+            const zodiacYear = zodiac[(year - 1900) % 12];
+            const ganZhi = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"][(year - 4) % 10] + 
+                           ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"][(year - 4) % 12];
+            
+            const yearText = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const minute = String(now.getMinutes()).padStart(2, '0');
+            const second = String(now.getSeconds()).padStart(2, '0');
+            const weekArr = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+            const week = weekArr[now.getDay()];
+
+            const timeText = `现在是${yearText}年${month}月${day}日 ${week} ${ganZhi}(${zodiacYear})年 ${hour}:${minute}:${second}`;
+            document.getElementById('realTime').textContent = timeText;
+        }
+
+        window.onload = function() {
+            createSnowflakes();
+            updateRealTime();
+            setInterval(updateRealTime, 1000);
+        };
+
+        setTimeout(() => {
+            const snowContainer = document.getElementById('snowContainer');
+            if (snowContainer.children.length === 0) {
+                createSnowflakes();
+            }
+        }, 500);
+    </script>
+</body>
+</html>
