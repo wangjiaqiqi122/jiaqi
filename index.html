@@ -321,7 +321,7 @@
             let isPlaying = true;
             audio.play().then(() => isPlaying = true).catch(err => {
                 isPlaying = false;
-                alert('音乐自动播放被浏览器限制，请点击右下角按钮启动音乐');
+                alert('嘉嘉提醒:当前浏览器限制播放音乐，点击右下角播放音乐哦😐');
             });
             musicBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
